@@ -64,6 +64,17 @@ function App() {
     getQuests();
   }
 
+  function saveDeleteQuest(quest){
+      let auxQuests = [...quests];
+
+      const filterAuxQuests = auxQuests.filter(
+        (auxQuests) => auxQuests.id !==  quest.id
+      );
+
+      localStorage.setItem("quests", JSON.stringify(filterAuxQuests));
+      getQuests();
+  }
+
   function getQuests(){
     setQuests(JSON.parse(window.localStorage.getItem("quests")))
   }
@@ -86,6 +97,7 @@ function App() {
             quests={notConcludedQuest}
             saveConcludedQuest={saveConcludedQuest}
             saveEditQuest={saveEditQuest}
+            saveDeleteQuest={saveDeleteQuest}
          />
         </div>
 
@@ -95,6 +107,7 @@ function App() {
             quests={ConcludedQuest}
             saveConcludedQuest={saveConcludedQuest}
             saveEditQuest={saveEditQuest}
+            saveDeleteQuest={saveDeleteQuest}
          />
         </div>
        
