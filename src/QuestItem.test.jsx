@@ -23,12 +23,12 @@ describe("testando item", ()=>{
 
         expect(screen.getByTestId("questItem")).toBeVisible();
 
-        expect(screen.getByTestId("title")).toBe(
+        expect(screen.getByTestId("title").textContent).toBe(
            "Teste Quest"
         );
     });
 
-    test("testando se a edição esá acessível", () =>{
+    test("testando se a edição está acessível", () =>{
         render(<QuestItem quest={createdQuest} />);
 
         expect(screen.getByTestId("buttons")).toBeVisible();
@@ -36,6 +36,13 @@ describe("testando item", ()=>{
         fireEvent.click(screen.getByTestId("editButton"));
 
         expect(screen.getByTestId("input")).toBeVisible();
+
+        expect(screen.getByTestId("input")).toHaveValue("Teste Quest");
     });
+
+    test("testando se a edição é bloqueada quando concluído", () =>{
+        render(<QuestItem quest={concluededQuest}/>);
+        expect(screen.queryByTestId("buttons")).toBeNull();
+    })
 });
 
